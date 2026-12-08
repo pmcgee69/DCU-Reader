@@ -132,7 +132,8 @@ const
     '10_3Rio', //10.3 Rio
     '10_4Sydney', //10.4 Sydney
     '11Alexandria', //11 Alexandria
-    '12Athens' //11 Athens
+    '12Athens', //12 Athens
+    '13Florence' //13 Florence. Changed 9 Dec 2026 (pmcgee69/dcu32int)
   );
 begin
   if Ver<verK1 then

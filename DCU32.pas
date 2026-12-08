@@ -84,11 +84,12 @@ const {My own (AX) codes for Delphi/Kylix versions, the Delphi codes
   verD_10_4=27; //10.4 Sydney
   verD_11=28; //11 Alexandria
   verD_12=29; //12 Athens
-  verD_13=37; //13 Florence
+  verD_13=30; //13 Florence. Changed 9 Dec 2026 (pmcgee69/dcu32int): was 37, the magic byte;
+    //DecodeMagic makes FVer = byte + (verD_XE2-$17), which is 30 for Delphi 13
   verK1=100; //Kylix 1.0
   verK2=101; //Kylix 2.0
   verK3=102; //Kylix 3.0
-  MaxDelphiVer = 29;
+  MaxDelphiVer = 30; //Changed 9 Dec 2026 (pmcgee69/dcu32int): was 29
 
 type
   TDCUPlatform = (dcuplWin32,dcuplWin64,dcuplOsx32,dcuplOsx64,dcuplOsxArm64,
@@ -693,7 +694,7 @@ const
   verStrDelphi: array[0..MaxDelphiVer]of String = (
     'Error','Error 1','2','3','4','5','6','7','8','2005','2006','?2007','2009',
     'Error 13','2010','XE','XE2','XE3','XE4','XE5','XE6','XE7','XE8','10 Seattle',
-    '10.1 Berlin','10.2 Tokyo','10.3 Rio','10.4 Sydney','11 Alexandria','12 Athens');
+    '10.1 Berlin','10.2 Tokyo','10.3 Rio','10.4 Sydney','11 Alexandria','12 Athens','13 Florence');
   platfStr: array[TDCUPlatform]of String = ('Win32','Win64','Osx32','Osx64','OsxArm64',
     'iOSEmulator','iOSSimArm64','iOSDevice','iOSDevice64',
     'Android','Android64','Linux64');
