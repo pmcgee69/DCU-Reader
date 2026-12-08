@@ -1,0 +1,54 @@
+unit TestRoutines;
+{
+Compiled by Delphi 10.3 Rio (Win64)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\units\TestRoutines.pas (date)}
+
+interface
+
+uses
+  System {
+    T:Integer, T:TObject, T:IInterface, T:Double, T:string,
+    T:UnicodeString, T:TVarRec, A:CompilerVersion, A:Copy, A:@UStrCopy,
+    A:MaxInt, T:Boolean, T:TInterfacedObject, A:@DelphiExceptionHandler,
+    A:TInterfacedObject.QueryInterface, A:TInterfacedObject._AddRef,
+    A:TInterfacedObject._Release, A:TInterfacedObject.AfterConstruction,
+    A:TInterfacedObject.BeforeDestruction, A:TInterfacedObject.NewInstance,
+    A:TObject.Equals, A:TObject.GetHashCode, A:TObject.ToString,
+    A:TObject.SafeCallException, A:TObject.Dispatch,
+    A:TObject.DefaultHandler, A:TObject.FreeInstance, A:TObject.Destroy,
+    A:TObject.CPP_ABI_1, A:TObject.CPP_ABI_2, A:TObject.CPP_ABI_3,
+    A:.TInterfacedObject, A:TObject.Create, A:@IntfCopy, A:@IntfClear,
+    A:Inc, T:AnsiString},
+  SysInit;
+
+type
+  TIntFunc = function(A: Integer): Integer;
+
+  TNotify = procedure(Sender: TObject) of object;
+
+  TIntRef = interface (IInterface) 
+    function Invoke(A: Integer): Integer;
+  end;
+
+function Scale (A: Integer; Factor: Integer = $A): Integer;
+function Scale (A: Double; Factor: Double = 1.5): Double;
+procedure Swap (var A: Integer; var B: Integer);
+procedure Split (const S: UnicodeString; var Head: UnicodeString;
+  var Tail: UnicodeString);
+
+function Clamp (A: Integer; Lo: Integer; Hi: Integer): Integer; inline;
+
+function MakeAdder (N: Integer): TIntRef;
+
+function Sum (const Items: array[$0..-$1] of Integer; const _Dv_: $0..-$1):
+  Integer;
+
+procedure Log (const Args: array[$0..-$1] of TVarRec; const _Dv_: $0..-$1);
+
+procedure Finalization;
+
+procedure TestRoutines;
+
+

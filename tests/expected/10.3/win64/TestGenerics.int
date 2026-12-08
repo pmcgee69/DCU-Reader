@@ -1,0 +1,475 @@
+unit TestGenerics;
+{
+Compiled by Delphi 10.3 Rio (Win64)
+Decompiled by DCU32INT 
+Source files:
+  System.Generics.Collections.pas (date),
+  System.Generics.Defaults.pas (date),
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\units\TestGenerics.pas (date)}
+
+interface
+
+uses
+  System {
+    T:TObject, T:IInterface, T:Integer, T:UnicodeString, T:string,
+    T:Boolean, T:TArray`1, T:Int64, T:NativeInt, T:PResStringRec,
+    T:IEnumerable`1, T:IEnumerable, T:IEnumerator`1, T:HPPGENAttribute,
+    A:HPPGENAttribute.Create, T:IEnumerator, A:TObject.Equals,
+    A:TObject.GetHashCode, A:TObject.ToString, A:TObject.SafeCallException,
+    A:TObject.AfterConstruction, A:TObject.BeforeDestruction,
+    A:TObject.Dispatch, A:TObject.DefaultHandler, A:TObject.NewInstance,
+    A:TObject.FreeInstance, A:TObject.Destroy, A:TObject.CPP_ABI_1,
+    A:TObject.CPP_ABI_2, A:TObject.CPP_ABI_3, A:.TObject, A:@AbstractError,
+    A:TObject.Create, A:New, A:Length, A:Inc, T:Pointer,
+    A:@DelphiExceptionHandler, A:@ClassCreate, A:@AfterConstruction,
+    A:@ClassDestroy, A:@RaiseAgain, A:@DestroyException, A:SetLength,
+    A:@DynArraySetLength, A:@UStrAsg, A:@UStrClr, T:ShortInt,
+    A:@BeforeDestruction, A:TObject.Free, A:@DynArrayAsg, T:PByte,
+    T:PNativeInt, T:TTypeKind, A:IsManagedType, A:HasWeakRef, A:SizeOf,
+    A:GetTypeKind, T:Cardinal, T:TRuntimeError, A:IsConstValue, A:Error,
+    T:TMethod, T:TInterfacedObject, T:Byte, A:@IntfCopy, A:@IntfClear,
+    A:TypeInfo, T:TVarRec, A:ReturnAddress, A:@RaiseAtExcept,
+    A:LoadResString, A:@IsClass, A:@UStrLAsg, A:Default, A:False, A:True,
+    A:@UStrArrayClr, A:TInterfacedObject.QueryInterface,
+    A:TInterfacedObject._AddRef, A:TInterfacedObject._Release,
+    A:TInterfacedObject.AfterConstruction,
+    A:TInterfacedObject.BeforeDestruction, A:TInterfacedObject.NewInstance,
+    A:.TInterfacedObject},
+  SysInit,
+  System.Generics.Collections {
+    T:TList`1, T:TEnumerable`1, T:TEnumerator`1, T:TList`1.arrayofT,
+    T:TCollectionNotification, T:TCollectionNotifyEvent`1, T:TListHelper,
+    T:TList`1.TEmptyFunc, T:TList`1.TEnumerator, A:TList`1.GetEnumerator,
+    A:TList`1.TEnumerator.MoveNext, A:TList`1.TEnumerator.GetCurrent,
+    A:TEnumerable`1.ToArrayImpl, A:TEnumerable`1.Destroy,
+    A:TEnumerable`1.GetEnumerator, A:TEnumerable`1.ToArray,
+    A:TEnumerator`1.MoveNext, A:TList`1.GetList, A:TList`1.GetCapacity,
+    A:TList`1.SetCapacity, A:TListHelper.InternalSetCountWeak,
+    A:TListHelper.InternalSetCountMRef,
+    A:TListHelper.InternalSetCountManaged, A:TListHelper.InternalSetCount1,
+    A:TListHelper.InternalSetCount2, A:TListHelper.InternalSetCount4,
+    A:TListHelper.InternalSetCount8, A:TListHelper.InternalSetCountN,
+    A:TListHelper.InternalSetCapacity, A:TList`1.SetCount,
+    A:TList`1.GetItem, A:ErrorArgumentOutOfRange, A:TList`1.SetItem,
+    A:TListHelper.DoSetItemString, A:TListHelper.DoSetItemDynArray,
+    A:TListHelper.DoSetItemInterface, A:TListHelper.DoSetItemByteString,
+    A:TListHelper.DoSetItemWideString, A:TListHelper.SetItemVariant,
+    A:TListHelper.SetItemManaged, A:TListHelper.SetItem1,
+    A:TListHelper.SetItem2, A:TListHelper.SetItem4, A:TListHelper.SetItem8,
+    A:TListHelper.SetItemN, A:TList`1.GrowCheck,
+    A:TListHelper.InternalGrowCheck, A:TList`1.DoDelete,
+    A:TListHelper.InternalDoDeleteWeak, A:TListHelper.InternalDoDeleteMRef,
+    A:TListHelper.InternalDoDeleteManaged, A:TListHelper.InternalDoDelete1,
+    A:TListHelper.InternalDoDelete2, A:TListHelper.InternalDoDelete4,
+    A:TListHelper.InternalDoDelete8, A:TListHelper.InternalDoDeleteN,
+    A:TList`1.InternalNotify, A:TList`1.UpdateNotify,
+    T:TListHelper.TInternalNotifyProc, A:TList`1.SetOnNotify,
+    A:TList`1.InternalCompare, A:TList`1.UpdateComparer,
+    T:TListHelper.TInternalCompareFunc, A:TList`1.ItemValue,
+    A:TList`1.DoGetEnumerator, A:TList`1.Notify, A:TList`1.Create,
+    A:TList`1.Create, A:TList`1.Create, A:TList`1.Destroy, A:TList`1.Error,
+    A:TList`1.Error, A:TList`1.Add, A:TListHelper.DoAddString,
+    A:TListHelper.DoAddDynArray, A:TListHelper.DoAddByteString,
+    A:TListHelper.DoAddWideString, A:TListHelper.DoAddInterface,
+    A:TListHelper.InternalAddVariant, A:TListHelper.InternalAddManaged,
+    A:TListHelper.InternalAdd1, A:TListHelper.InternalAdd2,
+    A:TListHelper.InternalAdd4, A:TListHelper.InternalAdd8,
+    A:TListHelper.InternalAddN, A:TList`1.AddRange, A:TList`1.AddRange,
+    A:TList`1.AddRange, A:TList`1.Insert, A:TListHelper.InternalInsertWeak,
+    A:TListHelper.DoInsertString, A:TListHelper.DoInsertDynArray,
+    A:TListHelper.DoInsertInterface, A:TListHelper.DoInsertByteString,
+    A:TListHelper.DoInsertWideString, A:TListHelper.InternalInsertVariant,
+    A:TListHelper.InternalInsertManaged, A:TListHelper.InternalInsert1,
+    A:TListHelper.InternalInsert2, A:TListHelper.InternalInsert4,
+    A:TListHelper.InternalInsert8, A:TListHelper.InternalInsertN,
+    A:TList`1.InsertRange, A:TListHelper.InternalInsertRangeWeak,
+    A:TListHelper.InternalInsertRangeManaged,
+    A:TListHelper.InternalInsertRange1, A:TListHelper.InternalInsertRange2,
+    A:TListHelper.InternalInsertRange4, A:TListHelper.InternalInsertRange8,
+    A:TListHelper.InternalInsertRangeN, A:TList`1.InsertRange,
+    A:TList`1.InsertRange, A:TList`1.InsertRange, A:TList`1.Pack,
+    T:TListHelper.TInternalEmptyFunc, T:@TList`1.Pack[1]$ActRec,
+    T:.TList`1.Pack[1]$0$Intf, A:TListHelper.InternalPackManaged,
+    A:TListHelper.InternalPack1, A:TListHelper.InternalPack2,
+    A:TListHelper.InternalPack4, A:TListHelper.InternalPack8,
+    A:TListHelper.InternalPackN, A:TList`1.Pack, T:@TList`1.Pack[0]$ActRec,
+    T:.TList`1.Pack[0]$0$Intf, A:TList`1.Remove,
+    A:TListHelper.DoRemoveFwdWeak, A:TListHelper.InternalRemoveString,
+    A:TListHelper.DoRemoveFwdMRef, A:TListHelper.DoRemoveFwdManaged,
+    A:TListHelper.DoRemoveFwd1, A:TListHelper.DoRemoveFwd2,
+    A:TListHelper.DoRemoveFwd4, A:TListHelper.DoRemoveFwd8,
+    A:TListHelper.DoRemoveFwdN, A:TList`1.RemoveItem,
+    A:TListHelper.DoRemoveRevWeak, A:TListHelper.DoRemoveRevMRef,
+    A:TListHelper.DoRemoveRevManaged, A:TListHelper.DoRemoveRev1,
+    A:TListHelper.DoRemoveRev2, A:TListHelper.DoRemoveRev4,
+    A:TListHelper.DoRemoveRev8, A:TListHelper.DoRemoveRevN,
+    A:TList`1.Delete, A:TList`1.DeleteRange,
+    A:TListHelper.InternalDeleteRangeWeak,
+    A:TListHelper.InternalDeleteRangeMRef,
+    A:TListHelper.InternalDeleteRangeManaged,
+    A:TListHelper.InternalDeleteRange1, A:TListHelper.InternalDeleteRange2,
+    A:TListHelper.InternalDeleteRange4, A:TListHelper.InternalDeleteRange8,
+    A:TListHelper.InternalDeleteRangeN, A:TList`1.ExtractItem,
+    A:TListHelper.DoExtractItemFwdWeak, A:TListHelper.DoExtractItemRevWeak,
+    A:TListHelper.DoExtractItemFwdString,
+    A:TListHelper.DoExtractItemRevString,
+    A:TListHelper.DoExtractItemFwdInterface,
+    A:TListHelper.DoExtractItemRevInterface,
+    A:TListHelper.DoExtractItemFwdByteString,
+    A:TListHelper.DoExtractItemRevByteString,
+    A:TListHelper.DoExtractItemFwdWideString,
+    A:TListHelper.DoExtractItemRevWideString,
+    A:TListHelper.DoExtractItemFwdManaged,
+    A:TListHelper.DoExtractItemRevManaged,
+    A:TListHelper.DoExtractItemFwdVariant,
+    A:TListHelper.DoExtractItemRevVariant, A:TListHelper.DoExtractItemFwd1,
+    A:TListHelper.DoExtractItemRev1, A:TListHelper.DoExtractItemFwd2,
+    A:TListHelper.DoExtractItemRev2, A:TListHelper.DoExtractItemFwd4,
+    A:TListHelper.DoExtractItemRev4, A:TListHelper.DoExtractItemFwd8,
+    A:TListHelper.DoExtractItemRev8, A:TListHelper.DoExtractItemFwdN,
+    A:TListHelper.DoExtractItemRevN, A:TList`1.Extract,
+    A:TList`1.ExtractAt, A:TList`1.Exchange,
+    A:TListHelper.InternalExchangeManaged, A:TListHelper.DoExchangeString,
+    A:TListHelper.DoExchangeInterface, A:TListHelper.DoExchangeVariant,
+    A:TListHelper.DoExchangeDynArray, A:TListHelper.DoExchangeByteString,
+    A:TListHelper.DoExchangeWideString, A:TListHelper.InternalExchangeN,
+    A:TListHelper.InternalExchange1, A:TListHelper.InternalExchange2,
+    A:TListHelper.InternalExchange4, A:TListHelper.InternalExchange8,
+    A:TList`1.Move, A:TListHelper.InternalMoveManaged,
+    A:TListHelper.InternalMoveMRef, A:TListHelper.InternalMoveN,
+    A:TListHelper.InternalMove1, A:TListHelper.InternalMove2,
+    A:TListHelper.InternalMove4, A:TListHelper.InternalMove8,
+    A:TList`1.First, A:TList`1.Last, A:TList`1.Clear,
+    A:TListHelper.InternalClearWeak, A:TListHelper.InternalClearMRef,
+    A:TListHelper.InternalClearManaged, A:TListHelper.InternalClear1,
+    A:TListHelper.InternalClear2, A:TListHelper.InternalClear4,
+    A:TListHelper.InternalClear8, A:TListHelper.InternalClearN,
+    A:TList`1.Expand, A:TList`1.Contains, A:TListHelper.DoIndexOfFwdString,
+    A:TListHelper.DoIndexOfFwdMRef, A:TListHelper.DoIndexOfFwdN,
+    A:TListHelper.DoIndexOfFwd1, A:TListHelper.DoIndexOfFwd2,
+    A:TListHelper.DoIndexOfFwd4, A:TListHelper.DoIndexOfFwd8,
+    A:TList`1.IndexOf, A:TList`1.IndexOfItem,
+    A:TListHelper.DoIndexOfRevString, A:TListHelper.DoIndexOfRevMRef,
+    A:TListHelper.DoIndexOfRevN, A:TListHelper.DoIndexOfRev1,
+    A:TListHelper.DoIndexOfRev2, A:TListHelper.DoIndexOfRev4,
+    A:TListHelper.DoIndexOfRev8, A:TList`1.LastIndexOf, A:TList`1.Reverse,
+    A:TListHelper.InternalReverseManaged, A:TListHelper.DoReverseString,
+    A:TListHelper.DoReverseInterface, A:TListHelper.DoReverseVariant,
+    A:TListHelper.DoReverseDynArray, A:TListHelper.DoReverseByteString,
+    A:TListHelper.DoReverseWideString, A:TListHelper.InternalReverseN,
+    A:TListHelper.InternalReverse1, A:TListHelper.InternalReverse2,
+    A:TListHelper.InternalReverse4, A:TListHelper.InternalReverse8,
+    A:TList`1.Sort, T:TArray, A:TArray.Sort, A:TList`1.Sort,
+    A:TList`1.BinarySearch, A:TArray.BinarySearch, A:TList`1.BinarySearch,
+    A:TList`1.TrimExcess, A:TList`1.ToArray,
+    A:TListHelper.InternalToArrayManaged, A:TListHelper.InternalToArray,
+    A:TList`1.TEnumerator.DoGetCurrent, A:TList`1.TEnumerator.DoMoveNext,
+    A:TList`1.TEnumerator.Create, A:@TList`1.Pack[1]$ActRec.$0$Body,
+    A:@TList`1.Pack[0]$ActRec.$0$Body, A:TArray.QuickSort},
+  System.Generics.Defaults {
+    T:IComparer`1, T:TComparer`1, T:TComparison`1, A:TComparer`1.Default,
+    T:TDefaultGenericInterface, A:_LookupVtableInfo,
+    A:TComparer`1.Construct, T:TDelegatedComparer`1,
+    A:TDelegatedComparer`1.Create, A:TDelegatedComparer`1.Compare},
+  System.Types {
+    T:TDirection},
+  System.SysUtils {
+    T:TIntegerHelper, T:EListError, T:Exception, A:.EListError,
+    A:Exception.CreateFmt};
+
+type
+  TBox`1 = class(TObject) 
+  private
+    FValue: T;
+  public
+    constructor Create (const AValue: T);
+    property Value:T read T;
+  end;
+
+  TPair2`2 = record 
+    Key: K;
+    Value: V;
+  end;
+
+  TOwnerOf`1 = class(TObject) 
+  public
+    function Make: T;
+  end;
+
+  ICompare`1 = interface (IInterface) 
+    function Compare(const A: T; const B: T): Integer;
+  end;
+
+  TUtil = class(TObject) 
+  public
+    class function Max<T> (const A: T; const B: T;
+      const Cmp: {TestGenerics}ICompare<TestGenerics.TUtil.Max.T>): T;
+      static;
+    class function Count<T> (const Items: array[$0..-$1] of T;
+      const _Dv_: $0..-$1): Integer; static;
+  end;
+
+  TIntBox = {TestGenerics}TBox<System.Integer>;
+
+  TNames = {System.Generics.Collections}TList<System.string>;
+
+  {TestGenerics}TBox<T>{class(TObject) 
+  private
+    FValue: T;
+  public
+    constructor Create (const AValue: T);
+    property Value:T read T;
+  end<T>} = class(TObject) 
+  private
+    FValue: T;
+  public
+    constructor Create (const AValue: T);
+    property Value:T read Max;
+  end;
+
+  {TestGenerics}TOwnerOf<T>{class(TObject) 
+  public
+    function Make: T;
+  end<T>} = class(TObject) 
+  public
+    function Make: T;
+  end;
+
+  {TestGenerics}ICompare<T>{interface (IInterface) 
+    function Compare(const A: T; const B: T): Integer;
+  end<T>} = interface (IInterface) 
+    function Compare(const A: T; const B: T): Integer;
+  end;
+
+  {TestGenerics}ICompare<TestGenerics.TUtil.Max.T>{interface (IInterface) 
+    function Compare(const A: T; const B: T): Integer;
+  end<T>} = interface (IInterface) 
+    function Compare(const A: T; const B: T): Integer;
+  end;
+
+  {TestGenerics}TBox<System.Integer>{class(TObject) 
+  private
+    FValue: T;
+  public
+    constructor Create (const AValue: T);
+    property Value:T read T;
+  end<Integer>} = class(TObject) 
+  private
+    FValue: Integer;
+  public
+    constructor Create (const AValue: Integer);
+    property Value:Integer read Compare;
+  end;
+
+  {System}TArray<System.string>{TArray`1<string>} = array of string;
+
+  {System.Generics.Collections}TEnumerator<System.string>{TEnumerator`1<string>} = class{abstract, or with abstract methods}(TObject)
+  protected
+    function DoGetCurrent: string; virtual{@0};
+    function DoMoveNext: Boolean; virtual{@4};
+  public
+    property Current:string read Create;
+    function MoveNext: Boolean; inline;
+  end;
+
+  {System.Generics.Collections}TEnumerable<System.string>{TEnumerable`1<string>} = class{abstract, or with abstract methods}(TObject)
+  private
+    function ToArrayImpl (Count: Integer): {System}TArray<System.string>;
+  protected
+    function DoGetEnumerator:
+      {System.Generics.Collections}TEnumerator<System.string>; virtual{@0};
+  public
+    destructor Destroy; override{; virtual @-16};
+    function GetEnumerator:
+      {System.Generics.Collections}TEnumerator<System.string>; inline;
+    function ToArray: {System}TArray<System.string>; virtual{@4};
+  end;
+
+  {System.Generics.Collections}TList<System.string>.arrayofT{TList`1.arrayofT<string>} = array of string;
+
+  {System.Generics.Defaults}IComparer<System.string>{IComparer`1<string>} = interface (IInterface)
+    function Compare(const Left: string; const Right: string): Integer;
+  end;
+
+  {System.Generics.Collections}TCollectionNotifyEvent<System.string>{TCollectionNotifyEvent`1<string>} = procedure(Sender: TObject;
+    [HPPGEN('virtual T __fastcall GetCurrentT(void) = 0')]
+    const Item: string;
+    [HPPGEN('__property T Current = {read=GetCurrentT}')]
+    Action: TCollectionNotification) of object;
+
+  {System}IEnumerator<System.string>{IEnumerator`1<string>} = interface (IEnumerator)
+    [HPPGEN('virtual System::DelphiInterface<IEnumerator__1<T> > __fastcall GetEnumeratorT(void) = 0')]
+    function GetCurrent: string;
+    property Current:string read Item;
+  end;
+
+  {System}IEnumerable<System.string>{IEnumerable`1<string>} = interface (IEnumerable)
+    function GetEnumerator: {System}IEnumerator<System.string>;
+  end;
+
+  {System.Generics.Collections}TList<System.string>.TEmptyFunc{TList`1.TEmptyFunc<string>} = interface (IInterface)
+    function Invoke(const L: string; const R: string): Boolean;
+  end;
+
+  {System.Generics.Collections}TList<System.string>.TEnumerator{TList`1.TEnumerator<string>} = class{abstract, or with abstract methods}({System.Generics.Collections}TEnumerator<System.string>)
+  private
+    FList: {System.Generics.Collections}TList<System.string>;
+    FIndex: Integer;
+    function GetCurrent: string; inline;
+  protected
+    function DoGetCurrent: string; override{; virtual @0};
+    function DoMoveNext: Boolean; override{; virtual @4};
+  public
+    constructor Create
+      (const AList: {System.Generics.Collections}TList<System.string>);
+    function MoveNext: Boolean; inline;
+    property Current:string
+      read {System.Generics.Collections}TList<System.string>.TEnumerator.GetCurrent;
+  end;
+
+  {System.Generics.Collections}TList<System.string>{TList`1<string>} = class{abstract, or with abstract methods}({System.Generics.Collections}TEnumerable<System.string>)
+  type
+    arrayofT{TList`1.arrayofT<string>} = {System.Generics.Collections}TList<System.string>.arrayofT;
+  private
+    FListHelper: TListHelper;
+    FComparer: {System.Generics.Defaults}IComparer<System.string>;
+    FOnNotify: {System.Generics.Collections}TCollectionNotifyEvent<System.string>;
+    function GetList:
+      {System.Generics.Collections}TList<System.string>.arrayofT; inline;
+    function GetCapacity: Integer; inline;
+    procedure SetCapacity (Value: Integer); overload; inline;
+    procedure SetCount (Value: Integer); inline;
+    function GetItem (Index: Integer): string; inline;
+    procedure SetItem (Index: Integer; const Value: string); inline;
+    procedure GrowCheck (ACount: Integer); inline;
+    procedure DoDelete (Index: Integer;
+      Notification: TCollectionNotification); inline;
+    procedure InternalNotify (const Item: void;
+      Action: TCollectionNotification);
+    procedure UpdateNotify;
+    procedure SetOnNotify
+      (Value: {System.Generics.Collections}TCollectionNotifyEvent<System.string>);
+    function InternalCompare (const Left: void; const Right: void):
+      Integer;
+    procedure UpdateComparer
+      (const AComparer: {System.Generics.Defaults}IComparer<System.string>);
+  private
+    _Nv_76D: Integer;
+    _Nv_76E: Integer;
+    property FCount:Integer read InternalCompare write UpdateComparer;
+  protected
+    function ItemValue (const Item: string): NativeInt;
+    function DoGetEnumerator:
+      {System.Generics.Collections}TEnumerator<System.string>; override{;
+      virtual @0};
+    procedure Notify (const Item: string; Action: TCollectionNotification);
+      virtual{@8};
+  type
+    TDirection = TDirection;
+    TEmptyFunc = {System.Generics.Collections}TList<System.string>.TEmptyFunc;
+  public
+    constructor Create; overload;
+    constructor Create
+      (const AComparer: {System.Generics.Defaults}IComparer<System.string>);
+      overload;
+    constructor Create
+      (const Collection: {System.Generics.Collections}TEnumerable<System.string>);
+      overload;
+    destructor Destroy; override{; virtual @-16};
+    class procedure Error (const Msg: string; Data: NativeInt); overload;
+      virtual{@12};
+    class procedure Error (Msg: PResStringRec; Data: NativeInt); overload;
+    function Add (const Value: string): Integer; inline;
+    procedure AddRange (const Values: array[$0..-$1] of string;
+      const _Dv_: $0..-$1); overload;
+    procedure AddRange
+      (const Collection: {System}IEnumerable<System.string>); overload;
+      inline;
+    procedure AddRange
+      (const Collection: {System.Generics.Collections}TEnumerable<System.string>);
+      overload; inline;
+    procedure Insert (Index: Integer; const Value: string); inline;
+    procedure InsertRange (Index: Integer;
+      const Values: array[$0..-$1] of string; const _Dv_: $0..-$1;
+      Count: Integer); overload;
+    procedure InsertRange (Index: Integer;
+      const Values: array[$0..-$1] of string; const _Dv_: $0..-$1);
+      overload;
+    procedure InsertRange (Index: Integer;
+      const Collection: {System}IEnumerable<System.string>); overload;
+    procedure InsertRange (Index: Integer;
+      const Collection: {System.Generics.Collections}TEnumerable<System.string>);
+      overload;
+    procedure Pack; overload;
+    procedure Pack
+      (IsEmpty: {System.Generics.Collections}TList<System.string>.TEmptyFunc);
+      overload;
+    function Remove (const Value: string): Integer; inline;
+    function RemoveItem (const Value: string; Direction: TDirection):
+      Integer; inline;
+    procedure Delete (Index: Integer); inline;
+    procedure DeleteRange (AIndex: Integer; ACount: Integer); inline;
+    function ExtractItem (const Value: string; Direction: TDirection):
+      string; inline;
+    function Extract (const Value: string): string; inline;
+    function ExtractAt (Index: Integer): string; inline;
+    procedure Exchange (Index1: Integer; Index2: Integer); inline;
+    procedure Move (CurIndex: Integer; NewIndex: Integer); inline;
+    function First: string; inline;
+    function Last: string; inline;
+    procedure Clear; inline;
+    function Expand: {System.Generics.Collections}TList<System.string>;
+      inline;
+    function Contains (const Value: string): Boolean; inline;
+    function IndexOf (const Value: string): Integer; inline;
+    function IndexOfItem (const Value: string; Direction: TDirection):
+      Integer; inline;
+    function LastIndexOf (const Value: string): Integer; inline;
+    procedure Reverse; inline;
+    procedure Sort; overload;
+    procedure Sort
+      (const AComparer: {System.Generics.Defaults}IComparer<System.string>);
+      overload;
+    function BinarySearch (const Item: string; var Index: Integer): Boolean;
+      overload;
+    function BinarySearch (const Item: string; var Index: Integer;
+      const AComparer: {System.Generics.Defaults}IComparer<System.string>):
+      Boolean; overload;
+    procedure TrimExcess; inline;
+    function ToArray: {System}TArray<System.string>; override{; virtual @4};
+      final;
+    property Capacity:Integer
+      read {System.Generics.Collections}TList<System.string>.GetCapacity
+      write {System.Generics.Collections}TList<System.string>.SetCapacity;
+  private
+    _Nv_79F: Integer;
+  public
+    property Count:Integer read ToArray
+      write {System.Generics.Collections}TList<System.string>.SetCount;
+    property Items[Index: Integer]: string
+      read {System.Generics.Collections}TList<System.string>.GetItem
+      write {System.Generics.Collections}TList<System.string>.SetItem; default;
+    property List:{System.Generics.Collections}TList<System.string>.arrayofT
+      read {System.Generics.Collections}TList<System.string>.GetList;
+    property Comparer:{System.Generics.Defaults}IComparer<System.string>
+      read arrayofT;
+    property OnNotify:{System.Generics.Collections}TCollectionNotifyEvent<System.string>
+      read FListHelper
+      write {System.Generics.Collections}TList<System.string>.SetOnNotify;
+  type
+    TEnumerator = {System.Generics.Collections}TList<System.string>.TEnumerator;
+  public
+    function GetEnumerator:
+      {System.Generics.Collections}TList<System.string>.TEnumerator;
+      inline;
+  end;
+
+function SumAll
+  (const Items: {System.Generics.Collections}TList<System.Integer>):
+  Integer;
+
+procedure Finalization;
+
+procedure TestGenerics;
+
+

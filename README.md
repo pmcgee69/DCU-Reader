@@ -46,8 +46,35 @@ DCU32INT <file.dcu> -I -U<folder of the DCUs it uses> <out.int>
 
 `-h` lists the options; [`README.TXT`](README.TXT) is the author's documentation.
 
+## Tests
+
+A DUnitX suite, one fixture per Delphi version (10.3, 11, 12, 13), each test for Win32 and
+Win64: 144 tests. They read DCUs of **our own code only**, kept in `tests/dcu/<version>/<platform>`:
+five made-up units in [`tests/units`](tests/units) (types, generics, routines and an `exports`
+clause, attributes, the abstract flags) and two of DCU32INT's own units (`DCU_In`, `FixUp`). No
+DCU of Embarcadero's is in this repository; imported names are resolved from the RTL of the
+same version where it is installed, and the comparisons that need it are skipped where it isn't.
+
+- `tests\build-dcus.cmd` builds the DCUs with every Delphi version installed.
+- `dcc32 -DI64 -U..;..\80x86;<DUnitX source> DCU32INTTests.dpr` in `tests` builds the suite.
+- `DCU32INTTests` runs it; `DCU32INTTests --write-expected` writes `tests/expected` anew (review
+  the difference before committing it). A unit that fails to read gets no expected output.
+
+The tests: each unit reads without an error; its output matches the expected; the version is
+named right; `class abstract` is a comment; the `exports` clause reads; and what only some
+versions have is there only there (a managed record from 10.4, a conditional expression in 13).
+Run against the reader without this repository's three fixes, 64 of the 144 fail; with them, 16.
+
+**The 16 that fail** are one bug, older than Delphi 12: `DCU_In.dcu` for **Win64**, in every
+version, fails ("Negative block size -1 in member list of TMemStrRef", or "Wrong block size" in
+10.3 and 11), and `FixUp`, which uses it, with it. Win32 reads.
+
 ## Not done
 
+- The Win64 failure above.
 - The output isn't compilable Pascal: generics as `TList`1`, an open array as `array[$0..-$1]`.
+- Lost or wrong in the output, seen in the tests' expected files: an abstract method shows as
+  `virtual` without `abstract`; a `class property` as a plain `property`; a property can get a
+  `default $0` it doesn't have; an `out` parameter of `Initialize` shows as `var`.
 - "Skipped embedded lists" warnings in `System`.
 - What Delphi 12's extra export index means.

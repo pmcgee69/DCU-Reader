@@ -1,0 +1,46 @@
+unit TestAttributes;
+{
+Compiled by Delphi 11 Alexandria (Win64)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\units\TestAttributes.pas (date)}
+
+interface
+
+uses
+  System {
+    T:TCustomAttribute, T:UnicodeString, T:string, T:TObject,
+    T:WeakAttribute, A:TObject.Create, A:TObject.Equals,
+    A:TObject.GetHashCode, A:TObject.ToString, A:TObject.SafeCallException,
+    A:TObject.AfterConstruction, A:TObject.BeforeDestruction,
+    A:TObject.Dispatch, A:TObject.DefaultHandler, A:TObject.NewInstance,
+    A:TObject.FreeInstance, A:TObject.Destroy, A:TObject.CPP_ABI_1,
+    A:TObject.CPP_ABI_2, A:TObject.CPP_ABI_3, A:.TCustomAttribute,
+    A:.TObject, A:@ClassCreate, A:@UStrAsg, A:@AfterConstruction,
+    A:@ClassDestroy, A:@RaiseAgain, A:@DestroyException,
+    A:@DelphiExceptionHandler},
+  SysInit;
+
+type
+  CaptionAttribute = class(TCustomAttribute) 
+  private
+    FText: UnicodeString;
+  public
+    constructor Create (const AText: UnicodeString);
+    property Text:UnicodeString read FText default $0;
+  end;
+
+  [Caption('a person')] TPerson = class(TObject) 
+  private
+    [Caption('the name')] FName: UnicodeString;
+    [Weak] FFriend: TPerson;
+  public
+    [Caption('greets')] procedure Greet;
+    property Name:UnicodeString read FName write FName default $0;
+  end;
+
+procedure Finalization;
+
+procedure TestAttributes;
+
+

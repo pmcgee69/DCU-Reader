@@ -1,0 +1,176 @@
+unit FixUp;
+{
+Compiled by Delphi 13 Florence (Win32)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\..\FixUp.pas (date)}
+
+interface
+
+uses
+  System {
+    T:SmallInt, T:Byte, T:Boolean, T:Integer, T:Word, T:Pointer,
+    T:Cardinal, T:PAnsiChar, T:LongInt, T:ShortInt, T:NativeInt, A:Break,
+    A:Inc, A:Dec, A:False, A:Exit, A:True, T:string, T:UnicodeString,
+    T:TVarRec, A:@IsClass, A:@LStrClr, A:@HandleFinally, A:SizeOf, A:Low,
+    A:High},
+  SysInit,
+  DCU_In {
+    T:TNDX, T:TIncPtr, T:ulong, T:PUlong},
+  System.SysUtils {
+    T:TByteHelper, T:TBooleanHelper, T:TIntegerHelper, T:TWordHelper,
+    T:TShortIntHelper, T:TCardinalHelper};
+
+const
+  fxAddr = $01;
+  fxJmpAddr0 = $02;
+  fxDataAddr = $03;
+  fxJmpAddrXE = $05;
+  fxStart20 = $03;
+  fxEnd20 = $04;
+  fxStart30 = $05;
+  fxEnd30 = $06;
+  fxStart70 = $06;
+  fxEnd70 = $07;
+  fxVirtMethodMSIL = $0A;
+  fxStartMSIL = $0B;
+  fxEndMSIL = $0C;
+  fxStart100 = $0C;
+  fxEnd100 = $0D;
+  fxMaxXE = $0F;
+  fxMax = $17;
+  fxAddr64 = $13;
+  fxAddrLo32 = $17;
+  fxStart2010 = $00;
+  fxEnd2010 = $01;
+
+type
+  TFxSizeTbl = array[$0..$17] of System.SmallInt;
+
+const
+  fxSizeXE64: TFxSizeTbl =
+    ($0, $0, -$1, -$1, $4, $4, $4, -$1, $4, -$1, -$1, -$1, -$1, -$1, $8,
+      -$1, -$1, $8, -$1, $8, $0, $4, -$1, $4);
+
+  fxSizeXE32: TFxSizeTbl =
+    ($0, $0, -$1, -$1, $4, $4, $4, -$1, $4, -$1, -$1, -$1, -$1, -$1, $8,
+      -$1, -$1, -$1, $4, -$1, -$1, -$1, -$1, -$1);
+
+  fxStart: System.Byte = $05;
+  fxEnd: System.Byte = $06;
+  fxJmpAddr: System.Byte = $02;
+  fxValid: set of $0..$17 = [$00..$04];
+
+var
+  fxSize: TFxSizeTbl;
+  fx8Byte: System.Boolean;
+
+const
+  FixOfsMask = $00FFFFFF;
+  FixOfsShift = $18;
+
+type
+  TByte4 = array[$0..$3] of System.Byte;
+
+  PFixupRec = ^TFixupRec;
+  TFixupRec = record 
+    OfsF: System.Integer;
+    Ndx: DCU_In.TNDX;
+  end;
+
+  PFixupTbl = ^TFixupTbl;
+  TFixupTbl = array[System.Word] of TFixupRec;
+
+var
+  CodeBase: DCU_In.TIncPtr;
+  CodeEnd: DCU_In.TIncPtr;
+  CodeMemBase: DCU_In.TIncPtr;
+  CodeStart: DCU_In.TIncPtr;
+
+  FixUpEnd: DCU_In.TIncPtr;
+  FixUnit: System.Pointer;
+
+type
+  TFixupState = record 
+    FixCnt: System.Integer;
+    Fix: PFixupRec;
+    FixEnd: System.Pointer;
+    FixUnit: System.Pointer;
+  end;
+
+  TFixupMemState = record 
+    Fx: TFixupState;
+    CodeBase: DCU_In.TIncPtr;
+    CodeEnd: DCU_In.TIncPtr;
+    CodeStart: DCU_In.TIncPtr;
+  end;
+
+  TFixUpChkRec = record 
+    Ofs: System.Word;
+    K: System.ShortInt;
+    Optional: System.Boolean;
+  end;
+
+  PPFixupTbl = ^TPFixupTbl;
+  TPFixupTbl = array[System.Word] of PFixupRec;
+
+  TFixUpReader = object
+  protected
+    function CheckSize (Sz: DCU_In.ulong): System.Boolean;
+    function SkipData0 (Sz: DCU_In.ulong): System.Boolean;
+    function GetFixupAt (iFix: System.Integer; Ofs: DCU_In.ulong;
+      var Fix: PFixupRec): System.Integer;
+  public
+    DP: DCU_In.TIncPtr;
+    DS: System.Cardinal;
+    FixCnt: System.Integer;
+    FixTbl: PFixupRec;
+    procedure Init (ADP: System.Pointer; ADS: System.Cardinal);
+    function SkipStartFixup: System.Boolean;
+    function GetULong (Ofs: DCU_In.ulong; var Res: DCU_In.ulong):
+      System.Boolean;
+    function ReadULong (var Res: DCU_In.ulong; var Fix: PFixupRec):
+      System.Boolean;
+    function ReadULongNoFix (var Res: DCU_In.ulong): System.Boolean;
+    function ReadULongFix (var Res: DCU_In.ulong; var Fix: PFixupRec):
+      System.Boolean;
+    function SkipNoFixData (Sz: DCU_In.ulong): System.Boolean;
+    function SkipMayBeFixData (Sz: DCU_In.ulong): System.Boolean;
+    function CheckFixups (Sz: DCU_In.ulong;
+      const Fixups: array[$0..-$1] of TFixUpChkRec; const _Dv_: $0..-$1;
+      ResTbl: PPFixupTbl): System.Boolean;
+  end;
+
+procedure SetCodeRange (ACodeStart: System.Pointer;
+  ACodeBase: System.Pointer; ABlSz: System.Cardinal);
+
+procedure SetFixupInfo (ACodeFixupCnt: System.Integer;
+  ACodeFixups: PFixupRec; AFixUnit: System.Pointer);
+
+procedure ClearFixupInfo;
+
+procedure SaveFixupState (var S: TFixupState);
+
+procedure RestoreFixupState (const S: TFixupState);
+
+procedure SaveFixupMemState (var S: TFixupMemState);
+
+procedure RestoreFixupMemState (const S: TFixupMemState);
+
+procedure SkipFixups (Ofs: System.Cardinal);
+
+function ChkNoFixupIn (CodePtr: DCU_In.TIncPtr; Size: System.Cardinal):
+  System.Boolean;
+
+function GetFixupFor (CodePtr: DCU_In.TIncPtr; Size: System.Cardinal;
+  StartOk: System.Boolean; var Fix: PFixupRec): System.Boolean;
+
+function FixupOk (Fix: PFixupRec): System.Boolean;
+
+function ReportFixup (Fix: PFixupRec; Ofs: System.LongInt;
+  UseHeuristicAl: System.Boolean): System.Boolean;
+
+procedure Finalization;
+procedure FixUp;
+
+

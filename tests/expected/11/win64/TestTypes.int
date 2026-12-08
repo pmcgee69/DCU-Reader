@@ -1,0 +1,134 @@
+unit TestTypes;
+{
+Compiled by Delphi 11 Alexandria (Win64)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\units\TestTypes.pas (date)}
+
+interface
+
+uses
+  System {
+    T:Integer, T:Double, T:Boolean, T:Byte, T:Single, A:CompilerVersion,
+    T:UnicodeString, T:IInterface, T:string, T:AnsiString,
+    T:TInterfacedObject, T:TClassHelperBase, T:TObject,
+    A:TInterfacedObject.QueryInterface, A:TInterfacedObject._AddRef,
+    A:TInterfacedObject._Release, A:@AbstractError,
+    A:TInterfacedObject.AfterConstruction,
+    A:TInterfacedObject.BeforeDestruction, A:TInterfacedObject.NewInstance,
+    A:TObject.Equals, A:TObject.GetHashCode, A:TObject.ToString,
+    A:TObject.SafeCallException, A:TObject.Dispatch,
+    A:TObject.DefaultHandler, A:TObject.FreeInstance, A:TObject.CPP_ABI_1,
+    A:TObject.CPP_ABI_2, A:TObject.CPP_ABI_3, A:.TInterfacedObject,
+    A:TObject.Destroy, A:.TClassHelperBase, A:Sqrt, A:Sqr, A:@UStrAsg,
+    A:TObject.Create, A:Inc, A:@ClassCreate, A:@AfterConstruction,
+    A:@ClassDestroy, A:@RaiseAgain, A:@DestroyException, A:Dec,
+    A:@BeforeDestruction, A:Pi, A:@DelphiExceptionHandler},
+  SysInit {
+    A:HInstance},
+  System.SysUtils {
+    T:TIntegerHelper, T:TByteHelper, T:TSingleHelper, T:TStringHelper,
+    T:TDoubleHelper, T:TBooleanHelper};
+
+var
+  spec var TShape.FCount: Integer;
+
+type
+  TColour = (Red, Green, Blue);
+
+  TCode = (cdLow=1, cdMid=5, cdHigh=10);
+
+  TColours = set of TColour;
+
+  TPercent = $0..$64;
+
+  TLetter = 'A'{#$41}..'Z'{#$5A};
+
+  TPoint3 = record 
+    X: Integer;
+    Y: Integer;
+    Z: Integer;
+    function Length: Double;
+    class function &op_Addition (const A: TPoint3; const B: TPoint3):
+      TPoint3; static; overload;
+    class function &op_Equality (const A: TPoint3; const B: TPoint3):
+      Boolean; static; overload;
+  end;
+
+  TVariantRec = record 
+    Kind: Byte;
+    case Integer of
+     0: (AsInt: Integer);
+     1: (AsSingle: Single)
+  end;
+
+  TManaged = record 
+    Name: UnicodeString;
+    procedure &op_Initialize (var Dest: TManaged); static;
+  end;
+
+  IShape = interface (IInterface) 
+   ['{6F1D3A52-8C11-4B6E-9A7D-1E2F3A4B5C6D}']
+    function Area: Double;
+  end;
+
+  TShape.TKind = (skRound, skSquare);
+
+  TShape = class{abstract, or with abstract methods}(TInterfacedObject,
+    IShape{$0}) 
+  strict private
+    FName: UnicodeString;
+  private
+    class var FCount: Integer;
+  protected
+    function GetItem (Index: Integer): Integer; virtual{@0};
+  type
+    TKind = TShape.TKind;
+  public
+    constructor Create (const AName: UnicodeString);
+    destructor Destroy; override{; virtual @-16};
+    function Area: Double; virtual{@4};
+    property Name:UnicodeString read FName write FName default $0;
+    property Items[Index: Integer]: Integer read GetItem; default;
+    property Count:Integer read TShape.FCount;
+  end;
+
+  TCircle = class{abstract, or with abstract methods} sealed(TShape) 
+  public
+    Radius: Double;
+    function Area: Double; override{; virtual @4};
+  end;
+
+  TColourHelper = class(TClassHelperBase) 
+  public
+    function ToString: UnicodeString;
+  end;
+
+  TShapeClass = class of TShape;
+
+  PPoint3 = ^TPoint3;
+
+const
+  Answer = $2A;
+
+  Pi2 = 6.28318;
+
+  Greeting = 'hello';
+
+  Primaries: TColours = [Red..Blue];
+
+  Origin: TPoint3 = (X: $0; Y: $0; Z: $0);
+
+  Mask = $FF00;
+
+resourcestring
+  SNotFound = 'Not found';
+
+var
+  ShapeCount: Integer;
+
+procedure Finalization;
+
+procedure TestTypes;
+
+

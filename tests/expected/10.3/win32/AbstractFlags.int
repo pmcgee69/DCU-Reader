@@ -1,0 +1,54 @@
+unit AbstractFlags;
+{
+Compiled by Delphi 10.3 Rio (Win32)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\units\AbstractFlags.pas (date)}
+
+interface
+
+uses
+  System {
+    T:TObject, A:TObject.Equals, A:TObject.GetHashCode, A:TObject.ToString,
+    A:TObject.SafeCallException, A:TObject.AfterConstruction,
+    A:TObject.BeforeDestruction, A:TObject.Dispatch,
+    A:TObject.DefaultHandler, A:TObject.NewInstance,
+    A:TObject.FreeInstance, A:TObject.Destroy, A:.TObject,
+    A:@AbstractError},
+  SysInit;
+
+type
+  TPlain = class(TObject) 
+  public
+    procedure P; virtual{@0};
+  end;
+
+  TDeclaredAbstract = class{abstract, or with abstract methods}(TObject) 
+  public
+    procedure P; virtual{@0};
+  end;
+
+  THasAbstractMethod = class{abstract, or with abstract methods}(TObject) 
+  public
+    procedure P; virtual{@0};
+  end;
+
+  TOverridesAll = class{abstract, or with abstract methods}(THasAbstractMethod)
+  public
+    procedure P; override{; virtual @0};
+  end;
+
+  TInheritsAbstract = class{abstract, or with abstract methods}(THasAbstractMethod)
+  public
+    procedure Q;
+  end;
+
+  TChildOfDeclared = class(TDeclaredAbstract) ;
+
+  TSealed = class sealed(TObject) ;
+
+procedure Finalization;
+
+procedure AbstractFlags;
+
+

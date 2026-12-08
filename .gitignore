@@ -67,3 +67,7 @@ __recovery/
 
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss
 modules/
+
+# The test DCUs are ours (tests/units and two of DCU32INT's own units, built by
+# tests/build-dcus.cmd); no DCU of Embarcadero's is kept
+!tests/dcu/**/*.dcu
