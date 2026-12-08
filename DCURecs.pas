@@ -6524,8 +6524,10 @@ begin
   PutKW('class');
   if (CurUnit.Ver>=verD8)and(CurUnit.Ver<verK1) then begin
     if Flags and $4<>0 then begin
-      PutSpace;
-      PutKW('abstract');
+      // Changed 9 Dec 2026 (pmcgee69/dcu32int): was PutKW('abstract'). The bit is set for `class
+      // abstract`, for a class with abstract methods, and for all its descendants
+      // (overriding them or not), so it can't be the keyword
+      PutS('{abstract, or with abstract methods}');
     end;
     if Flags and $40<>0 then begin
       PutSpace;
