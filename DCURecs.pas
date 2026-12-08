@@ -2609,6 +2609,10 @@ begin
   inherited Create;
   hSym := ReadUIndex;
   Index := ReadUIndex;
+  // Changed 9 Dec 2026 (pmcgee69/dcu32int): Delphi 12 and 13 write one more index here
+  // (11 and 10.3 don't); read and dropped, its meaning unknown (0 in SysInit's exports)
+  if (CurUnit.Ver>=verD_12)and(CurUnit.Ver<verK1) then
+    ReadUIndex;
 end ;
 
 procedure TExportDecl.Show;
