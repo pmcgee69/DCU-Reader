@@ -31,7 +31,7 @@ type
 
   THasAbstractMethod = class{abstract, or with abstract methods}(TObject) 
   public
-    procedure P; virtual{@0};
+    procedure P; virtual{@0}; abstract;
   end;
 
   TOverridesAll = class{abstract, or with abstract methods}(THasAbstractMethod)

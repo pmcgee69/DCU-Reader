@@ -87,7 +87,7 @@ type
   public
     constructor Create (const AName: UnicodeString);
     destructor Destroy; override{; virtual @-16};
-    function Area: Double; virtual{@4};
+    function Area: Double; virtual{@4}; abstract;
     property Name:UnicodeString read FName write FName;
     property Items[Index: Integer]: Integer read GetItem; default;
     class property Count:Integer read TShape.FCount;

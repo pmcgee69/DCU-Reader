@@ -3087,6 +3087,13 @@ begin
     //end ;
     if LocFlags and lfOverride<>0 then
       RemClose;
+    // Changed 9 Dec 2026 (pmcgee69/dcu32int): an abstract method has bit $20 in VProc
+    // (virtual, dynamic, class, function, overload and override; abstract alike, Win32
+    // and Win64, $6C against $4C); it was shown without 'abstract'
+    if (PD<>Nil)and(PD.VProc and $20<>0) then begin
+      PutS(';'+cSoftNL);
+      PutKW('abstract');
+    end ;
     if (PD<>Nil)and(PD.VProc and $40000<>0) then begin
       PutS(';'+cSoftNL);
       PutKW('final');

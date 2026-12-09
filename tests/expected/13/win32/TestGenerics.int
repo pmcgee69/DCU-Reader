@@ -266,8 +266,8 @@ type
 
   {System.Generics.Collections}TEnumerator<System.string>{TEnumerator`1<string>} = class{abstract, or with abstract methods}(TObject)
   protected
-    function DoGetCurrent: string; virtual{@0};
-    function DoMoveNext: Boolean; virtual{@4};
+    function DoGetCurrent: string; virtual{@0}; abstract;
+    function DoMoveNext: Boolean; virtual{@4}; abstract;
   public
     property Current:string read DoGetCurrent;
     function MoveNext: Boolean; inline;
@@ -278,6 +278,7 @@ type
     function ToArrayImpl (Count: Integer): {System}TArray<System.string>;
     function DoGetEnumerator:
       {System.Generics.Collections}TEnumerator<System.string>; virtual{@0};
+      abstract;
   public
     destructor Destroy; override{; virtual @-4};
     function GetEnumerator:
