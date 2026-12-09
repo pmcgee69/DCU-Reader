@@ -377,9 +377,15 @@ end;
 
 procedure TVersionTests.GapClassProperty(const Platf: string);
 begin
-  // source: class property Count: Integer read FCount;
-  var Line := LineWith(Read('TestGaps', Platf).Text, 'property Count');
+  // source: class property Count: Integer read FCount;  (a class var)
+  //         class property Total: Integer read GetTotal;  (a static class method)
+  // A DCU has no flag for it; but a plain property can't use a class var or a static method
+  // (E2356), so such an accessor makes it a class property
+  var Text := Read('TestGaps', Platf).Text;
+  var Line := LineWith(Text, 'property Count');
   Assert.Contains(Line, 'class property Count', 'the line: ' + Line);
+  Line := LineWith(Text, 'property Total');
+  Assert.Contains(Line, 'class property Total', 'the line: ' + Line);
 end;
 
 procedure TVersionTests.GapOutParameter(const Platf: string);
@@ -401,11 +407,13 @@ end;
 
 procedure TVersionTests.GapNoDefault(const Platf: string);
 begin
-  // source: Int (no default), IntDef (default 5), IntNoDef (nodefault)
+  // source: Int (no default), IntDef (default 5), IntNoDef (nodefault). `nodefault` isn't in a
+  // DCU: a unit with it compiles to the same bytes as one without (checked, Delphi 13 Win64),
+  // so IntNoDef can only come out as Int does
   var Text := Read('TestGaps', Platf).Text;
   Assert.DoesNotContain(LineWith(Text, 'property Int:'), 'default', 'Int');
   Assert.Contains(LineWith(Text, 'property IntDef'), 'default $5', 'IntDef');
-  Assert.Contains(LineWith(Text, 'property IntNoDef'), 'nodefault', 'IntNoDef');
+  Assert.DoesNotContain(LineWith(Text, 'property IntNoDef'), 'default', 'IntNoDef');
 end;
 
 procedure WriteExpected;
