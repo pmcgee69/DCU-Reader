@@ -138,5 +138,8 @@ pass. (The first 144, run against the reader without the first three fixes: 64 f
 
 - The output isn't compilable Pascal: generics as `TList`1`, an open array as `array[$0..-$1]`.
 - `nodefault` can't be shown: a DCU doesn't record it.
+- **The program built for 64 bits** (`dcc64 -DI64`) is wrong: a property's "no index" mark,
+  `$80000000`, is sign-extended, so every property shows `index $FFFFFFFF80000000`. Use the
+  32-bit build (`dcc32 -DI64`), which reads Win32 and Win64 DCUs alike; the tests run it.
 - "Skipped embedded lists" warnings in `System`.
 - What Delphi 12's extra export index means.
