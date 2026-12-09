@@ -54,8 +54,15 @@ uses
 
 {$R *.res}
 
+const
+  // Added 9 Dec 2026 (pmcgee69/DCU-Reader): 1.30, after Hmelnov's 1.26.1 and clear of
+  // 1.26.2 to 1.28.1 (the Hunter342 / VoSs2o0o line); also in DCU32INT.rc
+  DCU32INTVersion = '1.30.0';
+
 procedure WriteUsage;
 begin
+  Writeln('DCU32INT ' + DCU32INTVersion + ' (DCU-Reader, github.com/pmcgee69/DCU-Reader),'
+    + ' by Alexei Hmelnov, carried on');
   Writeln(
   'Usage:'#13#10+
   '  DCU32INT <Source file> <Flags> [<Destination file>]'#13#10+

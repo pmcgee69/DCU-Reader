@@ -23,7 +23,13 @@ repository through CnWizards' copy.
 |---|---|---|
 | Initial version 1.6-beta to Version 1.26.1 | **Alexei Hmelnov**, from Saro G's mirror (`sarog/DCU32INT`) | the program as released, Delphi 2 to 11; licence in [`README.TXT`](README.TXT), "Important note" |
 | Delphi 11, 12 and 13 support from CnWizards | **CnPack Team** (`cnpack/cnwizards`, `Source/ThirdParty/DCU32_110`) | Delphi 11 Alexandria, 12 Athens, 13 Florence; their licence in [`CNPACK-LICENSE.txt`](CNPACK-LICENSE.txt) |
-| the commits after that | this repository (9 Dec 2026) | the fixes below and the tests; each change marked in the source |
+| the commits after that | this repository (9 Dec 2026) | **version 1.30.0**: the fixes below and the tests; each change marked in the source |
+
+**Version numbers.** Hmelnov's last release is 1.26.1. Another line of work
+([`VoSs2o0o/dcu32int`](https://github.com/VoSs2o0o/dcu32int), after Hunter342's) numbered its
+releases 1.26.2 to 1.28.1, so this repository starts at **1.30**, clear of both. `DCU32INT -h`
+shows it, and so do the program's file properties ([`DCU32INT.rc`](DCU32INT.rc), compiled with
+`brcc32 DCU32INT.rc`).
 
 ## The fixes (9 Dec 2026)
 
@@ -59,13 +65,53 @@ Delphi 13's `System.Classes` interface (2,281) is in the output, as are those of
 Delphi 13 (dcc32 37.0) builds it as it is: `dcc32 -DI64 DCU32INT.dpr` (`I64` turns on 64-bit
 support, as `dcu32int.dproj` does).
 
-## Using
+## Usage
 
 ```
-DCU32INT <file.dcu> -I -U<folder of the DCUs it uses> <out.int>
+DCU32INT <Source file> <Flags> [<Destination file>]
 ```
 
-`-h` lists the options; [`README.TXT`](README.TXT) is the author's documentation.
+- **Source file**: a unit (`.dcu`, `.dpu`, `.dcuil`) or a package (`.dcp`, `.dcpil`).
+- **Destination file**: may contain `*`, replaced by the unit's name (or name and extension);
+  `-` writes to the console. Flags start with `-` or `/`.
+
+The usual run, a unit's interface with its imported names resolved:
+
+```
+DCU32INT MyUnit.dcu -I "-UC:\path\of\my\dcus;C:\Program Files (x86)\Embarcadero\Studio\37.0\lib\win64\release" MyUnit.int
+```
+
+Without `-S` the output is as close to Pascal source as it gets; with `-S` it shows the DCU's
+inner workings as well (aux values, VMTs, address tables): useful when working on the reader.
+
+| Flag | Meaning |
+|---|---|
+| `-I` | interface part only |
+| `-U<paths>` | folders of the DCUs used (`;` between them); `*` autodetects by the unit's version |
+| `-LF[<file>]` | libraries' Config.ini (for `-U*`) |
+| `-LD` | the debug libraries (for `-U*`) |
+| `-P<paths>` | Pascal source folders (`-P` alone: next to the unit), to report source lines |
+| `-S<flags>` | show more; `-S` alone, all. Flags below |
+| `-O<options>` | `V` typed constants as variables; `S` check unit stamps |
+| `-R<Alias>=<unit>[;...]` | unit aliases |
+| `-N<Prefix>` | no-name prefix (`%` is the scope char) |
+| `-D<Prefix>` | dot-name prefix (`%` is the scope char) |
+| `-F<FMT>` | output format: `T` text (default), `H` HTML |
+| `-Q<flags>` | query: `F` class fields, `V` class virtual methods |
+| `-A<mode>[X]` | disassembler: `S` sequential (default), `C` control flow, `D` control and data flow; `X` extra x86 information |
+| `-h`, `-?` | help, with the version |
+
+`-S` flags (all off, except `H` and `I`):
+
+| | | | |
+|---|---|---|---|
+| `A` address table | `C` don't resolve constant values | `c` don't fix comment chars | `D` data block |
+| `d` dot types | `F` fixups | `H` heuristic strings (on) | `I` imported names (on) |
+| `L` local variables | `M` don't resolve class methods | `O` file offsets | `S` Self arguments, 2nd call flags of `structors |
+| `T` type table | `U` units of imported names | `V` auxiliary values | `v` VMT |
+
+[`README.TXT`](README.TXT) is the author's documentation, with the history of every version to
+1.26.1 and what a DCU doesn't keep.
 
 ## Tests
 

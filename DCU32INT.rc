@@ -1,0 +1,32 @@
+// DCU32INT.rc: the program's icon and version, compiled to DCU32INT.res with
+//   brcc32 DCU32INT.rc
+// Added 9 Dec 2026 (pmcgee69/DCU-Reader): the old DCU32INT.res still said 1.6.0.12 (2000-2001).
+// 1.30: after Hmelnov's 1.26.1, and clear of 1.26.2 to 1.28.1, the numbers used by the
+// Hunter342 / VoSs2o0o line of work. The icon is the one the old .res held.
+
+MAINICON ICON "DCU32INT.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,30,0,0
+PRODUCTVERSION 1,30,0,0
+FILEOS 0x4
+FILETYPE 0x1
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040904E4"
+    {
+      VALUE "FileDescription", "DCU32INT: parser of Delphi compiled units (DCU-Reader)\0"
+      VALUE "FileVersion", "1.30.0\0"
+      VALUE "InternalName", "DCU32INT\0"
+      VALUE "LegalCopyright", "Copyright Alexei E. Hmelnov; changes from 1.30 in github.com/pmcgee69/DCU-Reader\0"
+      VALUE "OriginalFilename", "DCU32INT.exe\0"
+      VALUE "ProductName", "DCU-Reader (DCU32INT)\0"
+      VALUE "ProductVersion", "1.30.0\0"
+    }
+  }
+  BLOCK "VarFileInfo"
+  {
+    VALUE "Translation", 0x0409, 1252
+  }
+}
