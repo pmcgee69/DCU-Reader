@@ -56,14 +56,23 @@ Found by the tests, each with a failing test committed first:
    a class). Now only on ordinal and set properties. (`nodefault` isn't in a DCU at all.)
 8. **Abstract methods** were shown without `abstract` (bit `$20` in the procedure's flags).
 
+Found by running the tests with the reader built for 64 bits:
+
+9. **The 64-bit build of the program.** A property's "no index" and "no default" mark is -2^31,
+   read as a 32-bit value into a native-size one; it was compared with `$80000000`, which is
+   +2^31 on 64 bits, so every property showed `index $FFFFFFFF80000000`. And a real constant is
+   10 bytes (Extended80) in a DCU, but `Extended` is 8 bytes on 64 bits, so constants and default
+   values of real type came out wrong (`Pi2 = 6.28318` as `-8.87E43`).
+
 Checked on the RTL's own DCUs: `SysInit` and `System.Classes` of Delphi 10.3, 11, 12 and 13
 (Win64), and of 12 and 13 (Win32), all read and named right. Against its source, every name in
 Delphi 13's `System.Classes` interface (2,281) is in the output, as are those of 11 and 12.
 
 ## Building
 
-Delphi 13 (dcc32 37.0) builds it as it is: `dcc32 -DI64 DCU32INT.dpr` (`I64` turns on 64-bit
-support, as `dcu32int.dproj` does).
+Delphi 13 builds it as it is, for 32 bits, `dcc32 -DI64 DCU32INT.dpr`, or for 64 bits,
+`dcc64 -DI64 DCU32INT.dpr` (`I64` turns on 64-bit support, as `dcu32int.dproj` does). Both
+builds read Win32 and Win64 DCUs alike.
 
 ## Usage
 
@@ -124,22 +133,21 @@ DCU of Embarcadero's is in this repository; imported names are resolved from the
 same version where it is installed, and the comparisons that need it are skipped where it isn't.
 
 - `tests\build-dcus.cmd` builds the DCUs with every Delphi version installed.
-- `dcc32 -DI64 -U..;..\80x86;<DUnitX source> DCU32INTTests.dpr` in `tests` builds the suite.
-- `DCU32INTTests` runs it; `DCU32INTTests --write-expected` writes `tests/expected` anew (review
-  the difference before committing it). A unit that fails to read gets no expected output.
+- `tests\run-tests.cmd` builds the suite twice, with the reader built for 64 bits and for 32
+  bits, and runs both.
+- `DCU32INTTests --write-expected` writes `tests/expected` anew (review the difference before
+  committing it). A unit that fails to read gets no expected output.
 
 The tests: each unit reads without an error; its output matches the expected; the version is
 named right; `class abstract` is a comment; the `exports` clause reads; and what only some
 versions have is there only there (a managed record from 10.4, a conditional expression in 13);
 old-style objects read; and one test per fix 5 to 8, saying what the output should be. All 216
-pass. (The first 144, run against the reader without the first three fixes: 64 fail.)
+pass, in both builds. (The first 144, run against the reader without the first three fixes: 64
+fail. The 64-bit build, before fix 9: 64 of 216 fail.)
 
 ## Not done
 
 - The output isn't compilable Pascal: generics as `TList`1`, an open array as `array[$0..-$1]`.
 - `nodefault` can't be shown: a DCU doesn't record it.
-- **The program built for 64 bits** (`dcc64 -DI64`) is wrong: a property's "no index" mark,
-  `$80000000`, is sign-extended, so every property shows `index $FFFFFFFF80000000`. Use the
-  32-bit build (`dcc32 -DI64`), which reads Win32 and Win64 DCUs alike; the tests run it.
 - "Skipped embedded lists" warnings in `System`.
 - What Delphi 12's extra export index means.

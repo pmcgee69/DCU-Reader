@@ -3260,7 +3260,11 @@ begin
       CurUnit.ShowTypeDef(hDT,Nil);
     end
   end ;
-  if hIndex<>TNDX($80000000) then begin
+  // Changed 9 Dec 2026 (pmcgee69/DCU-Reader): was TNDX($80000000). ReadIndex returns a
+  // LongInt, and "no index" / "no default" is its -2^31; in a TNDX (NativeInt) that is
+  // $FFFFFFFF80000000 on 64 bits, while TNDX($80000000) is +2^31: built for 64 bits, every
+  // property showed 'index $FFFFFFFF80000000'. TNDX(Low(LongInt)) is right for both
+  if hIndex<>TNDX(Low(LongInt)) then begin
     SoftNL;
     StartRem;
     PutKWSp('index');
@@ -3287,7 +3291,7 @@ begin
   if hDT<>0 then
     TD := CurUnit.GetGlobalTypeDef(hDT,UD);
   NoDeft := (hDeft=0)and(TD<>Nil)and not((TD is TRangeBaseDef)or(TD is TSetDef));
-  if (hDeft<>TNDX($80000000))and not NoDeft then begin
+  if (hDeft<>TNDX(Low(LongInt)))and not NoDeft then begin
     hDT0 := hDT;
     U := CurUnit;
     {if hDT0=0 then //ToDo: get property type in the parent class

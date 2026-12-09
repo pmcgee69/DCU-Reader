@@ -1462,12 +1462,19 @@ begin
           Result := ShowStrConst(DP,DS)
       end ;
      end
-    else if (ConstKind=3{float})and(T is TFloatDef)and(DS=SizeOf(Extended)) then begin
+    // Changed 9 Dec 2026 (pmcgee69/DCU-Reader): was DS=SizeOf(Extended) and Extended(DP^). The
+    // constant is 10 bytes (Extended80) whatever the reader is built for; built for 64 bits,
+    // Extended is 8 bytes, so it was read as a Double: Pi2 = 6.28318 came out -8.87E43
+    else if (ConstKind=3{float})and(T is TFloatDef)and(DS=10) then begin
+      {$IF SizeOf(Extended)<>10}
+      E := Extended(TExtended80Rec(DP^));
+      {$ELSE}
       E := Extended(DP^);
+      {$IFEND}
       if TFloatDef(T).Kind=fkCurrency then
         E := E*0.0001;
       PutS(FixFloatToStr(E,TFloatDef(T).Kind=fkComp{NeedDot})); //PutsFmt('%g',[E]); starting from D7 writes 3 digits after E
-      Result := SizeOf(Extended);
+      Result := 10;
      end
     else
       Result := T.ShowValue(DP,DS);
