@@ -48,6 +48,10 @@ type
     [TestCase('DCU_In Win64', 'DCU_In,win64')]
     [TestCase('FixUp Win32', 'FixUp,win32')]
     [TestCase('FixUp Win64', 'FixUp,win64')]
+    [TestCase('TestOldObject Win32', 'TestOldObject,win32')]
+    [TestCase('TestOldObject Win64', 'TestOldObject,win64')]
+    [TestCase('TestGaps Win32', 'TestGaps,win32')]
+    [TestCase('TestGaps Win64', 'TestGaps,win64')]
     procedure Reads(const UnitName, Platf: string);
 
     [Test]
@@ -65,6 +69,8 @@ type
     [TestCase('DCU_In Win64', 'DCU_In,win64')]
     [TestCase('FixUp Win32', 'FixUp,win32')]
     [TestCase('FixUp Win64', 'FixUp,win64')]
+    [TestCase('TestOldObject Win32', 'TestOldObject,win32')]
+    [TestCase('TestOldObject Win64', 'TestOldObject,win64')]
     procedure MatchesExpected(const UnitName, Platf: string);
 
     [Test]
@@ -86,6 +92,38 @@ type
     [TestCase('Win32', 'win32')]
     [TestCase('Win64', 'win64')]
     procedure VersionSpecificDeclarations(const Platf: string);
+
+    // old-style objects with alignment 2 or 8 (fixed 9 Dec 2026)
+    [Test]
+    [TestCase('Win32', 'win32')]
+    [TestCase('Win64', 'win64')]
+    procedure OldObjectFields(const Platf: string);
+
+    // the gaps (TestGaps.pas): each states what the output should say
+    [Test]
+    [TestCase('Win32', 'win32')]
+    [TestCase('Win64', 'win64')]
+    procedure GapAbstractMethod(const Platf: string);
+
+    [Test]
+    [TestCase('Win32', 'win32')]
+    [TestCase('Win64', 'win64')]
+    procedure GapClassProperty(const Platf: string);
+
+    [Test]
+    [TestCase('Win32', 'win32')]
+    [TestCase('Win64', 'win64')]
+    procedure GapOutParameter(const Platf: string);
+
+    [Test]
+    [TestCase('Win32', 'win32')]
+    [TestCase('Win64', 'win64')]
+    procedure GapStringPropertyDefault(const Platf: string);
+
+    [Test]
+    [TestCase('Win32', 'win32')]
+    [TestCase('Win64', 'win64')]
+    procedure GapNoDefault(const Platf: string);
   end;
 
   [TestFixture('Delphi 10.3')]
@@ -113,8 +151,10 @@ type
   end;
 
 const
-  UnitNames: array[0..6] of string = ('AbstractFlags', 'TestTypes', 'TestGenerics',
-    'TestRoutines', 'TestAttributes', 'DCU_In', 'FixUp');
+  // the units with expected outputs (TestGaps has none: its output is wrong until the gaps
+  // are fixed, and the Gap tests say what it should be)
+  UnitNames: array[0..7] of string = ('AbstractFlags', 'TestTypes', 'TestGenerics',
+    'TestRoutines', 'TestAttributes', 'DCU_In', 'FixUp', 'TestOldObject');
   Platforms: array[0..1] of string = ('win32', 'win64');
 
 function TestsDir: string;
@@ -307,6 +347,65 @@ begin
     Assert.Contains(Routines, 'function Pick')
   else
     Assert.DoesNotContain(Routines, 'function Pick');
+end;
+
+// the first line of Text that contains Needle, or '' (Assert.Contains on it says which line)
+function LineWith(const Text, Needle: string): string;
+begin
+  Result := '';
+  for var Line in Text.Split([#10]) do
+    if Line.Contains(Needle) then
+      Exit(Line.Trim);
+end;
+
+procedure TVersionTests.OldObjectFields(const Platf: string);
+begin
+  var R := Read('TestOldObject', Platf);
+  Assert.AreEqual('', R.Error);
+  Assert.Contains(R.Text, 'F: Pointer;');
+  Assert.Contains(R.Text, 'F: Int64;');
+  Assert.Contains(R.Text, 'property Len:Cardinal read FLen;');
+end;
+
+procedure TVersionTests.GapAbstractMethod(const Platf: string);
+begin
+  // source: procedure DoIt; virtual; abstract;
+  var Line := LineWith(Read('TestGaps', Platf).Text, 'procedure DoIt');
+  Assert.Contains(Line, 'abstract', 'the line: ' + Line);
+  Assert.DoesNotContain(LineWith(Read('TestGaps', Platf).Text, 'procedure Concrete'), 'abstract');
+end;
+
+procedure TVersionTests.GapClassProperty(const Platf: string);
+begin
+  // source: class property Count: Integer read FCount;
+  var Line := LineWith(Read('TestGaps', Platf).Text, 'property Count');
+  Assert.Contains(Line, 'class property Count', 'the line: ' + Line);
+end;
+
+procedure TVersionTests.GapOutParameter(const Platf: string);
+begin
+  // source: procedure GetOut(out Value: Integer); GetVar(var ...); GetOutString(out ...: string)
+  var Text := Read('TestGaps', Platf).Text;
+  Assert.Contains(LineWith(Text, 'procedure GetOut '), 'out Value', 'GetOut');
+  Assert.Contains(LineWith(Text, 'procedure GetVar'), 'var Value', 'GetVar');
+  Assert.Contains(LineWith(Text, 'procedure GetOutString'), 'out Value', 'GetOutString');
+end;
+
+procedure TVersionTests.GapStringPropertyDefault(const Platf: string);
+begin
+  // source: property Str: string read FStr write FStr;  (no default)
+  var Line := LineWith(Read('TestGaps', Platf).Text, 'property Str');
+  Assert.IsFalse(Line = '', 'property Str not found');
+  Assert.DoesNotContain(Line, 'default', 'the line: ' + Line);
+end;
+
+procedure TVersionTests.GapNoDefault(const Platf: string);
+begin
+  // source: Int (no default), IntDef (default 5), IntNoDef (nodefault)
+  var Text := Read('TestGaps', Platf).Text;
+  Assert.DoesNotContain(LineWith(Text, 'property Int:'), 'default', 'Int');
+  Assert.Contains(LineWith(Text, 'property IntDef'), 'default $5', 'IntDef');
+  Assert.Contains(LineWith(Text, 'property IntNoDef'), 'nodefault', 'IntNoDef');
 end;
 
 procedure WriteExpected;

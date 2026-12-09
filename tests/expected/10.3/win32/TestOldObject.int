@@ -1,0 +1,46 @@
+unit TestOldObject;
+{
+Compiled by Delphi 10.3 Rio (Win32)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\units\TestOldObject.pas (date)}
+
+interface
+
+uses
+  System {
+    T:Cardinal, T:Pointer, T:Int64, T:PAnsiChar, T:AnsiString, A:SetString,
+    A:@LStrFromPCharLen},
+  SysInit;
+
+type
+  TCardinals = object
+  public
+    F: Cardinal;
+    G: Cardinal;
+  end;
+
+  TPointerField = object
+  public
+    F: Pointer;
+  end;
+
+  TInt64Field = object
+  public
+    F: Int64;
+  end;
+
+  TFull = object
+  protected
+    FChars: PAnsiChar;
+    FLen: Cardinal;
+  public
+    function S: AnsiString;
+    property Len:Cardinal read FLen;
+  end;
+
+procedure Finalization;
+
+procedure TestOldObject;
+
+
