@@ -61,8 +61,8 @@ const
 
 procedure WriteUsage;
 begin
-  Writeln('DCU32INT ' + DCU32INTVersion + ' (DCU-Reader, github.com/pmcgee69/DCU-Reader),'
-    + ' by Alexei Hmelnov, carried on');
+  Writeln('DCU32INT ' + DCU32INTVersion + ' by Alexei Hmelnov'
+    + ' (DCU-Reader, github.com/pmcgee69/DCU-Reader)');
   Writeln(
   'Usage:'#13#10+
   '  DCU32INT <Source file> <Flags> [<Destination file>]'#13#10+

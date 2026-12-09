@@ -8,7 +8,7 @@ It is **not the original**, not an official version. The program itself is still
 Archive.org - November 2019
 https://web.archive.org/web/20191124010218/https://hmelnov.icc.ru/DCU/
 
-**DCU-Reader** is DCU32INT, carried on for Delphi 10.3 to 13, with tests. **DCU32INT** reads
+**DCU-Reader** is DCU32INT for Delphi 10.3 to 13, with tests. **DCU32INT** reads
 Delphi's compiled units (`.dcu`) and writes back their interface as near-Pascal:
 types, routines, fields, properties, constants with their values, default parameters, generics,
 and more than the interface shows (private members, `class var`s, virtual-table slots).
