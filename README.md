@@ -1,14 +1,17 @@
-# DCU-Reader: DCU32INT, carried on
+# DCU-Reader: DCU32INT continues
 
-**DCU-Reader** is DCU32INT, carried on for Delphi 10.3 to 13, with tests. **DCU32INT** reads Delphi's compiled units (`.dcu`) and writes back their interface as near-Pascal:
+**Alexei Hmelnov's** program (http://hmelnov.icc.ru/DCU/). His site no longer
+answers and his GitHub repository (`hmelnov/dcu32int`) is empty, so it can't be forked; this
+repository is a fork of Saro G's mirror of his releases (`sarog/DCU32INT`).
+It is **not the original**, not an official version. The program itself is still `DCU32INT.exe`.
+
+Archive.org - November 2019
+https://web.archive.org/web/20191124010218/https://hmelnov.icc.ru/DCU/
+
+**DCU-Reader** is DCU32INT, carried on for Delphi 10.3 to 13, with tests. **DCU32INT** reads
+Delphi's compiled units (`.dcu`) and writes back their interface as near-Pascal:
 types, routines, fields, properties, constants with their values, default parameters, generics,
 and more than the interface shows (private members, `class var`s, virtual-table slots).
-
-It is **Alexei Hmelnov's** program (http://hmelnov.icc.ru/DCU/), not ours. His site no longer
-answers and his GitHub repository (`hmelnov/dcu32int`) is empty, so it can't be forked; this
-repository is a fork of Saro G's mirror of his releases (`sarog/DCU32INT`) and carries it on. It
-is **not the original**, and not an official version of anything. The program itself is still
-`DCU32INT.exe`.
 
 Related: [`VoSs2o0o/dcu32int`](https://github.com/VoSs2o0o/dcu32int), another line of work (to
 Delphi 11.3), which adds extracting the DCUs from a package (`.dcp`); its other fixes are in this
