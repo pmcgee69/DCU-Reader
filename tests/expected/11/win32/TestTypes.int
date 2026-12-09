@@ -86,9 +86,9 @@ type
     constructor Create (const AName: UnicodeString);
     destructor Destroy; override{; virtual @-4};
     function Area: Double; virtual{@4};
-    property Name:UnicodeString read FName write FName default $0;
+    property Name:UnicodeString read FName write FName;
     property Items[Index: Integer]: Integer read GetItem; default;
-    property Count:Integer read TShape.FCount;
+    class property Count:Integer read TShape.FCount;
   end;
 
   TCircle = class{abstract, or with abstract methods} sealed(TShape) 

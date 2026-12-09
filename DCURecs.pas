@@ -3213,7 +3213,25 @@ var
   hDT0: TDefNDX;
   U: TUnit;
   NewRem: Boolean;
+  A: TDCURec;
+  IsClassProp, NoDeft: Boolean;
+  TD: TTypeDef;
+  UD: TUnit;
 begin
+  // Changed 9 Dec 2026 (pmcgee69/dcu32int): a class property has no flag in a DCU, but a plain property
+  // can't use a class var or a static method as its accessor (E2356): such an accessor
+  // makes it a class property. A class var used by a property is a unit-level TSpecVar
+  IsClassProp := false;
+  if hRead<>0 then begin
+    A := CurUnit.GetAddrDef(hRead);
+    IsClassProp := (A is TClassVarDecl)or(A is TSpecVar)or((A is TProcDecl)and TProcDecl(A).IsStaticMethod);
+  end ;
+  if not IsClassProp and(hWrite<>0) then begin
+    A := CurUnit.GetAddrDef(hWrite);
+    IsClassProp := (A is TClassVarDecl)or(A is TSpecVar)or((A is TProcDecl)and TProcDecl(A).IsStaticMethod);
+  end ;
+  if IsClassProp then
+    PutKWSp('class');
   PutKWSp('property');
   inherited Show;
   ShiftNLOfs(2);
@@ -3256,7 +3274,13 @@ begin
       RemRq := false;
     end ;
   end ;
-  if hDeft<>TNDX($80000000) then begin
+  // Changed 9 Dec 2026 (pmcgee69/dcu32int): only an ordinal or a set property can have a default; for
+  // others (a string, a float, a class...) the compiler writes 0, which isn't one
+  TD := Nil;
+  if hDT<>0 then
+    TD := CurUnit.GetGlobalTypeDef(hDT,UD);
+  NoDeft := (hDeft=0)and(TD<>Nil)and not((TD is TRangeBaseDef)or(TD is TSetDef));
+  if (hDeft<>TNDX($80000000))and not NoDeft then begin
     hDT0 := hDT;
     U := CurUnit;
     {if hDT0=0 then //ToDo: get property type in the parent class

@@ -27,7 +27,7 @@ type
     FText: UnicodeString;
   public
     constructor Create (const AText: UnicodeString);
-    property Text:UnicodeString read FText default $0;
+    property Text:UnicodeString read FText;
   end;
 
   [Caption('a person')] TPerson = class(TObject) 
@@ -36,7 +36,7 @@ type
     [Weak] FFriend: TPerson;
   public
     [Caption('greets')] procedure Greet;
-    property Name:UnicodeString read FName write FName default $0;
+    property Name:UnicodeString read FName write FName;
   end;
 
 procedure Finalization;
