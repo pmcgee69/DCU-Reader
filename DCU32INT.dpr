@@ -57,7 +57,7 @@ uses
 const
   // Added 9 Dec 2026 (pmcgee69/DCU-Reader): 1.30, after Hmelnov's 1.26.1 and clear of
   // 1.26.2 to 1.28.1 (the Hunter342 / VoSs2o0o line); also in DCU32INT.rc
-  DCU32INTVersion = '1.30.0';
+  DCU32INTVersion = '1.30.1';
 
 procedure WriteUsage;
 begin

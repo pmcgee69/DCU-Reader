@@ -23,7 +23,7 @@ repository through CnWizards' copy.
 |---|---|---|
 | Initial version 1.6-beta to Version 1.26.1 | **Alexei Hmelnov**, from Saro G's mirror (`sarog/DCU32INT`) | the program as released, Delphi 2 to 11; licence in [`README.TXT`](README.TXT), "Important note" |
 | Delphi 11, 12 and 13 support from CnWizards | **CnPack Team** (`cnpack/cnwizards`, `Source/ThirdParty/DCU32_110`) | Delphi 11 Alexandria, 12 Athens, 13 Florence; their licence in [`CNPACK-LICENSE.txt`](CNPACK-LICENSE.txt) |
-| the commits after that | this repository (9 Dec 2026) | **version 1.30.0**: the fixes below and the tests; each change marked in the source |
+| the commits after that | this repository (9 Dec 2026) | **version 1.30.1** (1.30.0 without fix 9): the fixes below and the tests; each change marked in the source |
 
 **Version numbers.** Hmelnov's last release is 1.26.1. Another line of work
 ([`VoSs2o0o/dcu32int`](https://github.com/VoSs2o0o/dcu32int), after Hunter342's) numbered its
