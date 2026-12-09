@@ -1,0 +1,254 @@
+unit DCU_In;
+{
+Compiled by Delphi 11 Alexandria (Win64)
+Decompiled by DCU32INT 
+Source files:
+  D:\Users\Perseus\Documents\Embarcadero\Studio\Projects\_CLAUDE\dcu32int\tests\..\DCU_In.pas (date)}
+
+interface
+
+uses
+  System {
+    T:Byte, T:NativeInt, T:Integer, T:ShortString, T:LongInt, T:Word,
+    T:AnsiChar, T:PAnsiChar, T:Cardinal, T:Boolean, T:AnsiString,
+    T:PShortString, T:Int64, T:Pointer, T:LongWord, A:TObject.Equals,
+    A:TObject.GetHashCode, A:TObject.SafeCallException,
+    A:TObject.AfterConstruction, A:TObject.BeforeDestruction,
+    A:TObject.Dispatch, A:TObject.DefaultHandler, A:TObject.NewInstance,
+    A:TObject.FreeInstance, A:TObject.CPP_ABI_1, A:TObject.CPP_ABI_2,
+    A:TObject.CPP_ABI_3, T:string, T:UnicodeString, T:TVarRec, A:Writeln,
+    A:Output, A:@Write0LString, A:@WriteLn, A:@_IOTest, T:TObject,
+    A:TObject.ClassName, A:@UStrClr, A:@LStrClr, A:@UStrFromLStr,
+    A:@UStrLAsg, A:@RaiseExcept, A:@UStrArrayClr, A:@LStrFromUStr,
+    A:SetString, A:@LStrFromPCharLen, A:Length, A:Exit, A:SetLength,
+    A:@UStrSetLength, A:@UniqueStringU, T:Char, A:TypeInfo, A:Inc, A:Move,
+    A:Dec, A:@LStrSetLength, A:@UniqueStringA, A:SizeOf, T:SmallInt,
+    T:ShortInt, A:Ord, A:True, A:False, T:PChar, A:@UStrToPWChar,
+    A:@LStrLen, A:GetMem, A:@GetMem, A:@SetString, T:RawByteString,
+    T:PByte, T:PInteger, A:@LStrToPChar, A:FreeMem, A:@FreeMem,
+    A:@DelphiExceptionHandler},
+  SysInit,
+  System.AnsiStrings {
+    A:Format, A:ChangeFileExt, A:ExtractFileName, A:StrRScan, A:StrPas},
+  System.SysUtils {
+    T:TByteHelper, T:TIntegerHelper, T:TCardinalHelper, T:TInt64Helper,
+    T:Exception, A:Exception.RaisingException, A:Exception.Destroy,
+    A:Exception.GetBaseException, A:Exception.ToString, A:.Exception,
+    A:ChangeFileExt, A:ExtractFileName, A:Format, A:Exception.Create,
+    T:TWordHelper, T:TSmallIntHelper, T:TBooleanHelper, T:TStringHelper,
+    A:StrRScan, A:StrRScan, A:StrPas, A:StrPas, A:CompareMem};
+
+type
+  TDCURecTag = System.Byte;
+
+  PNDX = ^System.NativeInt;
+  TNDX = System.NativeInt;
+
+  TNameRecData = packed record 
+    case Integer of
+     0: (S: System.ShortString);
+     1: (bLen: System.Byte;
+       dwLen: System.LongInt;
+       lS: array[System.Word] of System.AnsiChar)
+  end;
+
+  TAnsiStrRec = record 
+    CP: System.PAnsiChar;
+    Len: System.Cardinal;
+  end;
+
+  PName = ^TNameRec;
+  TNameRec = object
+  protected
+    D: TNameRecData;
+    procedure GetStrInfo (var SR: TAnsiStrRec);
+  public
+    function IsEmpty: System.Boolean;
+    function Get1stChar: System.AnsiChar;
+    function GetStr: System.AnsiString;
+    function GetRightStr (dl: System.LongInt): System.AnsiString;
+    function Eq (N: PName): System.Boolean;
+    function EqS (const S: System.ShortString): System.Boolean;
+    function HasChar (ch: System.AnsiChar): System.Boolean;
+    function IsAuxName: System.Boolean;
+    function GetHash: System.LongInt;
+    function GetRightHash (Ofs: System.Integer): System.LongInt;
+  end;
+
+  PShortName = System.PShortString;
+
+  PInt64Rec = ^TInt64Rec;
+  TInt64Rec = record 
+    case Integer of
+     0: (Lo: System.LongInt;
+       Hi: System.LongInt);
+     1: (Val: System.Int64)
+  end;
+
+  TByteSet = set of System.Byte;
+
+  TIncPtr = System.PAnsiChar;
+
+  PtrInt = System.NativeInt;
+
+const
+  lfClass = $01;
+  lfClassV8up = $10;
+  lfPrivate = $00;
+  lfPublic = $02;
+  lfProtected = $04;
+  lfStrict = $10;
+  lfRegister = $08;
+  lfPublished = $0A;
+  lfScope = $0E;
+  lfParmFlagsMask = $30;
+  lfStackParm = $10;
+  lfRegisterParm = $00;
+  lfRegister1Parm = $30;
+  lfDeftProp = $20;
+  lfOverride = $20;
+  lfVirtual = $40;
+  lfDynamic = $80;
+  lfMessage = $C0;
+  lfMethodKind = $C0;
+  lfauxPropField = $80000000;
+
+type
+  TDefNDX = System.NativeInt;
+
+  PPNDXTbl = ^PNDXTbl;
+  PNDXTbl = ^TNDXTbl;
+  TNDXTbl = array[System.Byte] of System.NativeInt;
+
+  PDef = ^System.Pointer;
+
+  PNameDef = ^TNameDef;
+  TNameDef = record 
+    Tag: System.Byte;
+    Name: TNameRec;
+  end;
+
+  ulong = System.LongWord;
+
+  PUlong = ^System.LongWord;
+
+  TDCUFileTime = System.Integer;
+
+  TQWORD = System.Int64;
+
+  PQWORD = ^System.Int64;
+
+  TMemStrRef = object
+  protected
+    FChars: System.PAnsiChar;
+    FLen: System.Cardinal;
+  public
+    function S: System.AnsiString;
+    property Len:System.Cardinal read FLen;
+  end;
+
+  TSegKind = (seg_none, seg_text, seg_itext, seg_data, seg_bss, seg_tls,
+    seg_pdata, seg_xdata, seg_tbss, seg_rdata);
+
+  TSegKindTbl = array[System.Byte] of TSegKind;
+
+  PSegKindTbl = ^TSegKindTbl;
+
+  TScanState = record 
+    StartPos: System.PAnsiChar;
+    CurPos: System.PAnsiChar;
+    EndPos: System.PAnsiChar;
+  end;
+
+var
+  ScSt: TScanState;
+
+  DefStart: System.Pointer;
+
+  Tag: System.Byte;
+
+  NDXHi: System.LongInt;
+
+type
+  EDCUFmtError = class(System.SysUtils.Exception) ;
+
+const
+  OnWriteMessage: procedure(const Msg: System.AnsiString) =
+    @&KE DefaultWriteMessage{#$CC};
+
+  OnException: procedure(E: System.SysUtils.Exception) =
+    @&KE DefaultProcessExc{#$CE};
+
+  NoName: String[1] = '?';
+
+procedure IgnoreMessage (const Msg: System.AnsiString);
+
+procedure DefaultWriteMessage (const Msg: System.AnsiString);
+procedure DefaultProcessExc (E: System.SysUtils.Exception);
+procedure DCUError (const Msg: System.UnicodeString);
+procedure DCUErrorFmt (const Msg: System.UnicodeString;
+  Args: array[$0..-$1] of System.TVarRec; const _Dv_: $0..-$1);
+
+procedure DCUWarning (const Msg: System.UnicodeString);
+procedure DCUWarningFmt (const Msg: System.UnicodeString;
+  Args: array[$0..-$1] of System.TVarRec; const _Dv_: $0..-$1);
+
+procedure TagError (const Msg: System.UnicodeString);
+
+procedure ChangeScanState (var State: TScanState; DP: System.Pointer;
+  MaxSz: System.Cardinal);
+
+procedure RestoreScanState (const State: TScanState);
+
+function GetSegKindByName (Name: System.PShortString): TSegKind;
+
+function ReadByteIfEQ (V: System.Byte): System.Cardinal;
+function ReadByteFrom (const S: TByteSet): System.Integer;
+function ReadTag: System.Byte;
+function ReadByte: System.Byte;
+function ReadWord: System.Word;
+function ReadULong: System.LongWord;
+
+procedure SkipBlock (Sz: System.Cardinal);
+
+procedure ReadBlock (var B: void; Sz: System.Cardinal);
+function ReadMem (Sz: System.Cardinal): System.Pointer;
+function ReadStr: System.ShortString;
+function ReadShortName: System.PShortString;
+function ReadName: PName;
+
+function StrLEnd (Str: System.PAnsiChar; L: System.Cardinal):
+  System.PAnsiChar;
+
+function ReadNDXStr: System.AnsiString;
+function ReadNDXStrX: System.AnsiString;
+function ReadNDXStrRef: TMemStrRef;
+
+function GetNDXStr (DP: System.Pointer): System.AnsiString;
+
+function ReadUIndex: System.LongInt;
+function ReadIndex: System.LongInt;
+procedure ReadIndex64 (var Res: TInt64Rec);
+procedure ReadUIndex64 (var Res: TInt64Rec);
+
+function SkipDataUntil (B: System.Byte): System.PAnsiChar;
+
+function NDXToStr (NDXLo: System.LongInt): System.AnsiString;
+
+function MemToInt (DP: System.Pointer; Sz: System.Cardinal;
+  var Res: System.Integer): System.Boolean;
+
+function MemToUInt (DP: System.Pointer; Sz: System.Cardinal;
+  var Res: System.Cardinal): System.Boolean;
+
+function ExtractFileNameAnySep (const FN: System.UnicodeString):
+  System.UnicodeString;
+
+function AllocName (const S: System.AnsiString): PName;
+
+procedure FreeName (NP: PName);
+procedure Finalization;
+
+procedure DCU_In;
+
+

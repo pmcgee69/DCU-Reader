@@ -1,10 +1,12 @@
 unit TestOldObject;
 
-{ A test unit for DCU32INT: old-style objects. On Win64 the reader fails on an object with an
-  8-byte-aligned field (Pointer, any pointer type, Int64, NativeInt): "Wrong block size" or
-  "Negative block size in member list". Two Cardinals (8 bytes, 4-aligned) read, and a record,
-  a class or a variable with the same field read. Win32 reads them all. Found through DCU_In's
-  TMemStrRef (TFull here, the same shape); narrowed on Delphi 13, 9 Dec 2026. }
+{ A test unit for DCU32INT: old-style objects. The reader failed on an object whose alignment
+  is 2 or 8 (a Word, SmallInt, Char, Double, Int64, Currency or Extended field, and on Win64 a
+  pointer), on Win32 and Win64 alike: "Wrong block size" or "Negative block size in member
+  list". Alignment 1 or 4 read, and so did a packed object, a record or a class. The value read
+  as a compressed index is one byte (log2 of the alignment): its odd values took a second byte.
+  Found through DCU_In's TMemStrRef (TFull here, the same shape; Win64 only, as its pointer is
+  4-byte on Win32); narrowed and fixed on Delphi 13, 9 Dec 2026. }
 
 interface
 

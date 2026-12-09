@@ -6317,7 +6317,11 @@ begin
   inherited Create;
   B03 := ReadByte;
   if (CurUnit.Ver>=verD2006)and(CurUnit.Ver<verK1) then
-    BX := ReadUIndex; //or m.b. array[@.BxLen]of byte
+    // Changed 9 Dec 2026 (pmcgee69/dcu32int): was ReadUIndex. It is one byte, apparently
+    // log2 of the alignment (0, 1, 2, 3 for 1, 2, 4, 8), as TRecDef reads its X0; read as an
+    // index, the odd values (alignment 2 or 8: a Word, Double, Int64 or Win64 pointer field)
+    // took a second byte, and the member list was read from the wrong place
+    BX := ReadByte;
   if (CurUnit.Ver>=verD_XE)and(CurUnit.Ver<verK1) then
     BX1 := ReadByte;
   hParent := ReadUIndex;
