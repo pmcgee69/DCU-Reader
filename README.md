@@ -46,7 +46,7 @@ shows it, and so do the program's file properties ([`DCU32INT.rc`](DCU32INT.rc),
 
 Found by the tests, each with a failing test committed first:
 
-4. **Old-style `object` with alignment 2 or 8.** A one-byte value (log2 of the alignment) was
+4. **Turbo Pascal-style `object` with alignment 2 or 8.** A one-byte value (log2 of the alignment) was
    read as a compressed index, so an object with a Word, Double, Int64 field (or, on Win64, a
    pointer) failed with "Wrong/Negative block size", on Win32 and Win64. Older than Delphi 12.
 5. **`out` parameters** were shown as `var` (an out parameter has bit `$80` in its flags).
@@ -127,7 +127,7 @@ inner workings as well (aux values, VMTs, address tables): useful when working o
 A DUnitX suite, one fixture per Delphi version (10.3, 11, 12, 13), each test for Win32 and
 Win64: 216 tests. They read DCUs of **our own code only**, kept in `tests/dcu/<version>/<platform>`:
 seven made-up units in [`tests/units`](tests/units) (types, generics, routines and an `exports`
-clause, attributes, the abstract flags, old-style objects, and one case per gap fixed above) and
+clause, attributes, the abstract flags, Turbo Pascal-style objects, and one case per gap fixed above) and
 two of DCU32INT's own units (`DCU_In`, `FixUp`). No
 DCU of Embarcadero's is in this repository; imported names are resolved from the RTL of the
 same version where it is installed, and the comparisons that need it are skipped where it isn't.
@@ -141,7 +141,7 @@ same version where it is installed, and the comparisons that need it are skipped
 The tests: each unit reads without an error; its output matches the expected; the version is
 named right; `class abstract` is a comment; the `exports` clause reads; and what only some
 versions have is there only there (a managed record from 10.4, a conditional expression in 13);
-old-style objects read; and one test per fix 5 to 8, saying what the output should be. All 216
+Turbo Pascal-style objects read; and one test per fix 5 to 8, saying what the output should be. All 216
 pass, in both builds. (The first 144, run against the reader without the first three fixes: 64
 fail. The 64-bit build, before fix 9: 64 of 216 fail.)
 
