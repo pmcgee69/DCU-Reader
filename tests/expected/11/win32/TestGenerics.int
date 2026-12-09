@@ -443,12 +443,12 @@ type
     procedure Sort
       (const AComparer: {System.Generics.Defaults}IComparer<System.string>;
       Index: Integer; Count: Integer); overload;
-    function BinarySearch (const Item: string; var FoundIndex: Integer):
+    function BinarySearch (const Item: string; out FoundIndex: Integer):
       Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Integer;
+    function BinarySearch (const Item: string; out FoundIndex: Integer;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>):
       Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Integer;
+    function BinarySearch (const Item: string; out FoundIndex: Integer;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>;
       Index: Integer; Count: Integer): Boolean; overload;
     procedure TrimExcess; inline;

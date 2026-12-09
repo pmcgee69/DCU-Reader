@@ -452,20 +452,20 @@ type
     procedure Sort
       (const AComparer: {System.Generics.Defaults}IComparer<System.string>;
       Index: Int64; Count: Int64); overload;
-    function BinarySearch (const Item: string; var FoundIndex: Int64):
+    function BinarySearch (const Item: string; out FoundIndex: Int64):
       Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Int64;
+    function BinarySearch (const Item: string; out FoundIndex: Int64;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>):
       Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Int64;
+    function BinarySearch (const Item: string; out FoundIndex: Int64;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>;
       Index: Int64; Count: Int64): Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Integer):
+    function BinarySearch (const Item: string; out FoundIndex: Integer):
       Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Integer;
+    function BinarySearch (const Item: string; out FoundIndex: Integer;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>):
       Boolean; overload;
-    function BinarySearch (const Item: string; var FoundIndex: Integer;
+    function BinarySearch (const Item: string; out FoundIndex: Integer;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>;
       Index: Integer; Count: Integer): Boolean; overload;
     procedure TrimExcess; inline;

@@ -428,9 +428,9 @@ type
     procedure Sort
       (const AComparer: {System.Generics.Defaults}IComparer<System.string>);
       overload;
-    function BinarySearch (const Item: string; var Index: Integer): Boolean;
+    function BinarySearch (const Item: string; out Index: Integer): Boolean;
       overload;
-    function BinarySearch (const Item: string; var Index: Integer;
+    function BinarySearch (const Item: string; out Index: Integer;
       const AComparer: {System.Generics.Defaults}IComparer<System.string>):
       Boolean; overload;
     procedure TrimExcess; inline;

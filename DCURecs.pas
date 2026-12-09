@@ -2805,7 +2805,11 @@ begin
      arVar: begin
        Result := 'var';
        if LocFlags and $7=$1 then
-         Result := 'const';
+         Result := 'const'
+       // Changed 9 Dec 2026 (pmcgee69/dcu32int): an out parameter has bit $80 (out D:
+       // Integer and out S: string are $93; var ones $3, $B or $13); it was shown as var
+       else if LocFlags and $80<>0 then
+         Result := 'out';
      end ;
      arResult: Result := 'result';
    end ;

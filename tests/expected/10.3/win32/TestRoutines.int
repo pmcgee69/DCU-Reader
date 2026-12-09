@@ -36,8 +36,8 @@ function Twice (A: Integer): Integer;
 function Scale (A: Integer; Factor: Integer = $A): Integer;
 function Scale (A: Double; Factor: Double = 1.5): Double;
 procedure Swap (var A: Integer; var B: Integer);
-procedure Split (const S: UnicodeString; var Head: UnicodeString;
-  var Tail: UnicodeString);
+procedure Split (const S: UnicodeString; out Head: UnicodeString;
+  out Tail: UnicodeString);
 
 function Clamp (A: Integer; Lo: Integer; Hi: Integer): Integer; inline;
 

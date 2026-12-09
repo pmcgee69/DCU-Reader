@@ -62,7 +62,7 @@ type
 
   TManaged = record 
     Name: UnicodeString;
-    procedure &op_Initialize (var Dest: TManaged); static;
+    procedure &op_Initialize (out Dest: TManaged); static;
   end;
 
   IShape = interface (IInterface) 
